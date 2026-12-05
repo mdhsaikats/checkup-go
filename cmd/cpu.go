@@ -21,7 +21,20 @@ var cpuCmd = &cobra.Command{
 			return nil
 		}
 
+		physicalCore, err := cpu.Counts(false)
+		if err != nil {
+			panic(err)
+		}
+
+		logicalCore, err := cpu.Counts(true)
+		if err != nil {
+			panic(err)
+		}
+
 		fmt.Println(info[0].ModelName)
+		fmt.Println("Total cores:", physicalCore)
+		fmt.Println("Total thereds:", logicalCore)
+
 		return nil
 	},
 }
