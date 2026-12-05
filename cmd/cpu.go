@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/shirou/gopsutil/v4/cpu"
 	"github.com/spf13/cobra"
@@ -31,9 +32,15 @@ var cpuCmd = &cobra.Command{
 			panic(err)
 		}
 
+		totalCPUUsage, err := cpu.Percent(time.Second, false)
+		if err != nil {
+			panic(err)
+		}
+
 		fmt.Println(info[0].ModelName)
-		fmt.Println("Total cores:", physicalCore)
-		fmt.Println("Total thereds:", logicalCore)
+		fmt.Println("Total cores: ", physicalCore)
+		fmt.Println("Total thereds: ", logicalCore)
+		fmt.Printf("Total CPU Usage: %.2f%%\n", totalCPUUsage[0])
 
 		return nil
 	},
