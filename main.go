@@ -1,11 +1,7 @@
 package main
 
-import (
-	"checkup/internal/cpu"
-)
+import "mlue/cmd"
 
 func main() {
-	cpu.CPUUsage()
-	// fmt.Print("------------------------------------")
-	// gpu.VRAMStatus()
+	cmd.Execute()
 }
